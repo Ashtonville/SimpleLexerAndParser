@@ -1,6 +1,4 @@
 from lexer.Lexer import *
-from lexer.Token import *
-from lexer.TokenType import *
 from typing import List, Any
 from .Stmt import *
 from .Expr import *
@@ -21,7 +19,6 @@ class Parser:
     @staticmethod
     def parseString(src: str) -> List[Stmt]:
         out = Lexer(src)
-        print(out)
         return Parser(Lexer(src)).__program()
     
     def __stmt(self) -> Stmt:

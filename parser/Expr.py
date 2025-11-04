@@ -1,6 +1,3 @@
-#from lexer.Token import *
-#from .Parser import *
-
 from dataclasses import dataclass
 from .SealedClass import Sealed
 

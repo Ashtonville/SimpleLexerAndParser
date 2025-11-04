@@ -1,6 +1,3 @@
-#from lexer.Token import *
-#from .Parser import *
-
 from abc import ABC
 
 class Sealed(ABC):
