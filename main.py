@@ -1,7 +1,8 @@
-from lexer.Lexer import Lexer
-from lexer.TokenType import TokenType
-from parser.Parser import Parser
-from parser.AstPrinter import AstPrinter
+from parser.ast_printer import AstPrinter
+from parser.parser import Parser
+
+from lexer.lexer import Lexer
+from lexer.token_type import TokenType
 
 # Statements are definied as ID ASSIGN expr NL
 
@@ -16,23 +17,25 @@ z = y != 15
 
 TEST_INPUTS = [sgl_stmts, mpl_stmts]
 
-def debug_tokens(src: str):
+# Function to debug tokens from the lexer
+def debug_tokens(src: str): #noqa: D103
     print("Source:\n", src)
     lexer = Lexer(src)
     while True:
-        token = lexer.nextToken()
+        token = lexer.next_token()
         print(f"Token: {token.type} - '{token.lexeme}'")
         if token.type == TokenType.EOF:
             break
 
-def parse_and_print(src: str):
-    parsed = Parser.parseString(src)
+# Function to parse source and print AST
+def parse_and_print(src: str): #noqa: D103
+    parsed = Parser.parse_string(src)
     printer = AstPrinter()
     print("\nAST Structure:")
     print(printer.print_ast(parsed))
     print("-" * 40)
 
-if __name__ == "__main__":
+if __name__ == "__main__": #noqa: D103
     for src in TEST_INPUTS:
         debug_tokens(src)
         parse_and_print(src)
