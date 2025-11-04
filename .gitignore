@@ -33,6 +33,9 @@ dist/
 # Logs and runtime files
 *.log
 
+# Tests
+/tests
+
 # Jupyter
 .ipynb_checkpoints
 
