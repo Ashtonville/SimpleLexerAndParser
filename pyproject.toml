@@ -2,7 +2,7 @@
 name = "LexerAndParser"
 version = "0.1.0"
 description = "personal implementation of lexer and parser"
-authors = [Niklas de Bruyn]
+authors = "Niklas de Bruyn"
 license = "MIT"
 
 [tool.poetry.dependencies]
@@ -10,6 +10,59 @@ python = "^3.8"
 
 [tool.poetry.dev-dependencies]
 pytest = "^6.0"
+
+[tool.ruff]
+# Enable all recommended rules + specific additional ones
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "C",   # mccabe complexity
+    "B",   # flake8-bugbear
+    "N",   # pep8-naming
+    "I",   # isort
+    "UP",  # pyupgrade
+    "D",   # pydocstyle
+]
+
+# Exclude some rules
+ignore = [
+    "D100",  # Missing docstring in public module
+    "D104",  # Missing docstring in public package
+]
+
+# Line length to match black default
+line-length = 88
+
+# Assume Python 3.9+
+target-version = "py39"
+
+# Allow fixes
+fix = true
+
+# Ignore generated files and virtual environments
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+    ".toml"
+]
+
+# Configuration for docstring checks
+[tool.ruff.pydocstyle]
+convention = "google"
+
+# Configuration for flake8-quotes
+[tool.ruff.flake8-quotes]
+docstring-quotes = "double"
+inline-quotes = "single"
+
+# Import sorting
+[tool.ruff.isort]
+combine-as-imports = true
+force-wrap-aliases = true
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
